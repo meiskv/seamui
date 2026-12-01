@@ -1,7 +1,7 @@
 {
   "name": "@seamui/cli",
   "version": "0.2.0",
-  "description": "CLI for seamui \u2014 beautifully animated components you own, built on Base UI + motion.dev.",
+  "description": "CLI for seamui — beautifully animated components you own, built on Base UI + motion.dev.",
   "type": "module",
   "bin": {
     "seamui": "dist/index.js"
@@ -44,6 +44,7 @@
     "picocolors": "^1.1.1"
   },
   "devDependencies": {
-    "@types/node": "^22.10.0"
+    "@types/node": "^22.10.0",
+    "typescript": "^5.7.0"
   }
 }
