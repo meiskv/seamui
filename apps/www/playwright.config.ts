@@ -15,7 +15,8 @@ const executablePath = existsSync(PREINSTALLED_CHROMIUM)
  * motion, dark mode) plus the overlay-exit check, automated. Chromium only;
  * this is a smoke gate, not a cross-browser visual suite.
  *
- * Runs against a production build (`next start`). CI builds first, then runs
+ * Runs against the static export served by `wrangler dev` (the same assets
+ * Worker that serves production). CI builds first, then runs
  * this; locally, run `bun run build` once before `bun run test:e2e`.
  */
 export default defineConfig({

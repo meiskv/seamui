@@ -78,6 +78,22 @@ bun run registry:build   # compile registry/ → apps/www/public/r/*.json
 > `public/r/*.json`), so `bunx --bun @seamui/cli@latest add button` and
 > `shadcn add @seamui/button` work against the live host.
 
+### Deploying (Cloudflare)
+
+The docs site is a fully static Next.js export (`output: "export"`) served by
+an assets-only Cloudflare Worker — no server code. `next build` writes the
+site and the registry JSON to `apps/www/out/`; `apps/www/wrangler.jsonc`
+points Workers Static Assets at it.
+
+```bash
+bun run preview          # build + serve out/ in workerd at http://localhost:3000
+bun run deploy           # build + wrangler deploy (needs `wrangler login` once)
+```
+
+For deploy-on-push, connect the repo in the Cloudflare dashboard (Workers →
+Import a repository) with root directory `apps/www`, build command
+`bun run build`, and deploy command `bunx wrangler deploy`.
+
 ### Contributing
 
 Read [`CONTRIBUTING.md`](./CONTRIBUTING.md) for the component checklist, the
