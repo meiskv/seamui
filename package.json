@@ -6,6 +6,8 @@
   "scripts": {
     "dev": "bun run --cwd apps/www dev",
     "build": "bun run --cwd apps/www build",
+    "preview": "bun run --cwd apps/www preview",
+    "deploy": "bun run --cwd apps/www deploy",
     "registry:build": "bun run --cwd apps/www registry:build",
     "format": "biome format --write .",
     "format:check": "biome format .",

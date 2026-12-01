@@ -134,7 +134,7 @@ before you push — `bun run verify` chains the fast ones:
 | `bun run test:coverage` | Test Coverage Gate | Vitest coverage thresholds on `registry/seam/lib/**` |
 | `bun run drift:check` | Release Smoke | `public/r/**` rebuilt + `app/globals.css` regenerated (no hand-edits) |
 | `bun run smoke` | Release Smoke | the CLI runs under node; every `public/r/*.json` is valid |
-| `bun run build` | Release Smoke | the docs site builds |
+| `bun run build` | Release Smoke | the docs site builds as a static export (`apps/www/out/`, deployed to Cloudflare) |
 | `bun run test:e2e` | Browser Smoke | Playwright drives the four gates below in a real browser |
 
 `bun run verify` = lint + typecheck + motion:check + test + drift. The browser

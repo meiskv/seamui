@@ -406,6 +406,7 @@ packages/seamui/            # the `seamui` CLI (thin wrapper over shadcn)
 ```
 
 - `bun run dev` — docs site.
+- `bun run preview` / `bun run deploy` — the docs site ships to **Cloudflare Workers Static Assets** as a static export (`output: "export"` in `next.config.ts`, served by `apps/www/wrangler.jsonc`). Keep it static: no route handlers, middleware, server actions, `next/headers`, or dynamic routes without `generateStaticParams` — `next build` fails on them. Needing any of those means moving to the OpenNext Cloudflare adapter, not hacking around the export.
 - `bun run registry:build` — compile `registry/` → `public/r/*.json`. **Run after every registry change; commit the JSON.**
 - `bun run verify` — the fast CI gates in one shot: `lint` (Biome) + `typecheck` (app **and** CLI) + `motion:check` + `test:coverage` (Vitest **with the CI coverage thresholds** — plain `test` skips them and green-lights code the coverage gate will reject) + `drift:check`.
 - Individual gates: `bun run lint`, `bun run typecheck`, `bun run motion:check`, `bun run test` / `test:coverage`, `bun run drift:check`, `bun run smoke`, `bun run test:e2e` (Playwright). All six CI jobs live in `.github/workflows/ci.yml`; see CONTRIBUTING.md → "Quality gates".
